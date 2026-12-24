@@ -1,0 +1,21 @@
+.github/actionlint.yaml
+  s_72b29f85d34040::t_86b9b75ed03a46 1-14
+.github/workflows/pi-review.yml
+  s_72b29f85d34040::t_a5d3afdc790c95 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "294666462495ca8ffae4844495a3cc60d1b86162",
+  "prompts": {},
+  "sessions": {
+    "s_72b29f85d34040": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d599e8c08ffe47mq727qY87SdT",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
