@@ -1,0 +1,19 @@
+.github/workflows/pi-review.yml
+  s_72b29f85d34040::t_c5ee0ba225c6f3 1-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f4b26c400bee43c77a23f57a2e93bc65dc4825e8",
+  "prompts": {},
+  "sessions": {
+    "s_72b29f85d34040": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d599e8c08ffe47mq727qY87SdT",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
