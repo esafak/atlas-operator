@@ -1,0 +1,27 @@
+.github/workflows/cd-image-canary-release.yaml
+  s_72b29f85d34040::t_c5a91ca96c742b 57,71,73
+.github/workflows/cd-operator-release.yaml
+  s_72b29f85d34040::t_f150b1d6066d4c 87,101,103-104
+.github/workflows/integration.yaml
+  s_72b29f85d34040::t_6988244fd622fb 34,36-37
+Dockerfile
+  s_72b29f85d34040::t_5aa749e2293d7c 48,50-51
+Makefile
+  s_72b29f85d34040::t_c8ddec3535b355 3,5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "388e7b2adba6f22585d207d71607cd94969a85c8",
+  "prompts": {},
+  "sessions": {
+    "s_72b29f85d34040": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d599e8c08ffe47mq727qY87SdT",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
