@@ -1,0 +1,7 @@
+# actionlint 1.7.12 does not yet recognize GitHub's `concurrency.queue`
+# key (used by pi-review.yml, mirroring esafak/atlas). Ignore only that
+# diagnostic, only for that workflow; all other lint rules still apply.
+paths:
+  .github/workflows/pi-review.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'
