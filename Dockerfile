@@ -45,10 +45,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
     go install github.com/sigstore/cosign/v2/cmd/cosign@v2.6.3
 ARG ATLAS_REPOSITORY=esafak/atlas
 ARG ATLAS_RELEASE=dev
-ARG ATLAS_COMMIT=777540c037a023f91c2682581cd96275a4540c08
+ARG ATLAS_COMMIT=7d1348bbbb66eac2382b8fefbb2e451c4d7f9b21
 ARG ATLAS_ASSET_BASE=https://github.com/esafak/atlas/releases/download/dev
-ARG ATLAS_AMD64_SHA256=f8215264016db355ab56b2a8c8eca1a05bebcea9d7c380907ad5da126c9870f4
-ARG ATLAS_ARM64_SHA256=689deeff2db920bb6ba8662c62d3268af98ba53b37323481dc9a7c19b4f4ff25
+ARG ATLAS_AMD64_SHA256=d79f1996cb1c73f8062555d28bfda636473d328c5e9f97fdce9c4a2e81c45e8a
+ARG ATLAS_ARM64_SHA256=716ea7897be28fcf82568c077d7458f342bc5a0c144393c9c2eb3bc9cea6bdfd
 ARG TARGETARCH
 RUN set -eux; \
     case "${TARGETARCH}" in amd64) sha="${ATLAS_AMD64_SHA256}";; arm64) sha="${ATLAS_ARM64_SHA256}";; *) echo "unsupported TARGETARCH=${TARGETARCH}; Atlas publishes only amd64 and arm64" >&2; exit 1;; esac; \
