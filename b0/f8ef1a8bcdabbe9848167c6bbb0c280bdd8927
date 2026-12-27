@@ -1,0 +1,29 @@
+.github/workflows/cd-image-canary-release.yaml
+  s_e38277f559a22d::t_45a97b3ffdb002 36
+.github/workflows/cd-operator-release.yaml
+  s_e38277f559a22d::t_c9f00b77295f01 36,68,137,141
+.github/workflows/ci-test-helm.yaml
+  s_e38277f559a22d::t_e4b34ff36124b6 29,37
+.github/workflows/codeql.yml
+  s_e38277f559a22d::t_7069f2f29662e4 72
+.github/workflows/integration.yaml
+  s_e38277f559a22d::t_e2cfb4c9293498 25-26,63-64,74,82
+.github/workflows/trivy.yml
+  s_e38277f559a22d::t_53f5893d4f0476 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0f8ef1a8bcdabbe9848167c6bbb0c280bdd8927",
+  "prompts": {},
+  "sessions": {
+    "s_e38277f559a22d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d49fd18a8ffe9OKay94Z5hTM7S",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
