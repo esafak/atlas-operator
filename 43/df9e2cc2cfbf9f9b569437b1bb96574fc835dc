@@ -1,0 +1,19 @@
+Dockerfile
+  s_e38277f559a22d::t_58cfafc4afa761 44,76-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "43df9e2cc2cfbf9f9b569437b1bb96574fc835dc",
+  "prompts": {},
+  "sessions": {
+    "s_e38277f559a22d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d49fd18a8ffe9OKay94Z5hTM7S",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
