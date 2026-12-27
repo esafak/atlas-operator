@@ -14,7 +14,7 @@
 # limitations under the License.
 
 # Build the manager binary
-FROM golang:1.26.6-alpine3.24 AS builder
+FROM golang:1.26.12-alpine3.24 AS builder
 ARG TARGETOS
 ARG TARGETARCH
 ARG OPERATOR_VERSION
@@ -69,12 +69,10 @@ RUN set -eux; \
     atlas version | grep -Fx "atlas version dev-${ATLAS_COMMIT}"; \
     rm -f /tmp/${asset} "/tmp/${asset}.bundle"
 
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+FROM gcr.io/distroless/base-debian13:nonroot
 WORKDIR /
 COPY --from=builder /workspace/manager .
-COPY --from=atlas /usr/local/bin/atlas /usr/local/bin
-RUN chmod +x /usr/local/bin/atlas
-ENV ATLAS_KUBERNETES_OPERATOR=1
+COPY --from=atlas /usr/local/bin/atlas /usr/local/bin/atlas
+ENV ATLAS_KUBERNETES_OPERATOR=1 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 USER 65532:65532
 ENTRYPOINT ["/manager"]
