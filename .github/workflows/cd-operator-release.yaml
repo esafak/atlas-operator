@@ -84,7 +84,7 @@ jobs:
           tags: |
             type=sha,format=short,prefix=sha-
           labels: |
-            io.ariga.atlas.version=dev-7d1348bbbb66eac2382b8fefbb2e451c4d7f9b21
+            io.ariga.atlas.version=dev-7cb9d227f71215e0fdffe34076e289b551eaae23
             io.ariga.atlas.channel=mutable-test
             org.opencontainers.image.title=atlas-operator
             org.opencontainers.image.description=Atlas Operator
@@ -98,10 +98,10 @@ jobs:
           build-args: |
             ATLAS_REPOSITORY=esafak/atlas
             ATLAS_RELEASE=dev
-            ATLAS_COMMIT=7d1348bbbb66eac2382b8fefbb2e451c4d7f9b21
+            ATLAS_COMMIT=7cb9d227f71215e0fdffe34076e289b551eaae23
             ATLAS_ASSET_BASE=https://github.com/esafak/atlas/releases/download/dev
-            ATLAS_AMD64_SHA256=d79f1996cb1c73f8062555d28bfda636473d328c5e9f97fdce9c4a2e81c45e8a
-            ATLAS_ARM64_SHA256=716ea7897be28fcf82568c077d7458f342bc5a0c144393c9c2eb3bc9cea6bdfd
+            ATLAS_AMD64_SHA256=c6364f2a2485d71cc098406fef413855234a5e65a2a73934b64ff6f306177b07
+            ATLAS_ARM64_SHA256=61c78113663d355b237206b7b5242170037ac3059e8a1fdadd9b7aa673655d50
             OPERATOR_VERSION=${{ needs.detect-version.outputs.version }}
           file: ./Dockerfile
           platforms: linux/amd64,linux/arm64
