@@ -1,0 +1,14 @@
+Dockerfile
+  h_ea91e2db23540f 44,79-80,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad01f6a5dff8e179bfd3148f0ec8b2e11aff9702",
+  "prompts": {},
+  "humans": {
+    "h_ea91e2db23540f": {
+      "author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
