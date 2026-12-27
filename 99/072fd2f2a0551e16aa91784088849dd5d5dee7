@@ -1,0 +1,19 @@
+.github/workflows/cd-operator-release.yaml
+  s_3402465fcaeb59::t_014dc0f4a2eb65 142-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99072fd2f2a0551e16aa91784088849dd5d5dee7",
+  "prompts": {},
+  "sessions": {
+    "s_3402465fcaeb59": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d49f22a28ffe6BZwl4vOR3QnDT",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
