@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go build -ldflags "-X 'main.version=${OPERATOR_VERSION}'" \
     -o manager cmd/main.go
 
-FROM golang:1.26.6-bookworm AS atlas
+FROM golang:1.26.12-trixie AS atlas
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates busybox-static && rm -rf /var/lib/apt/lists/* && mkdir -p /applets && for a in sh env echo ls test; do ln -s /bin/busybox /applets/$a; done && /applets/echo busybox-applets-ok && /applets/sh -c 'echo sh-ok' && /applets/env >/dev/null && /applets/ls / >/dev/null && /applets/test 1 = 1 && mkdir -p /tmp/dpkgmeta && dpkg -s busybox-static > /tmp/dpkgmeta/busybox-static && \
     go install github.com/sigstore/cosign/v2/cmd/cosign@v2.6.3
 ARG ATLAS_REPOSITORY=esafak/atlas
