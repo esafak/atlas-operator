@@ -19,6 +19,8 @@ on:
       - dev
     paths:
       - 'Dockerfile'
+      - 'go.mod'
+      - 'go.sum'
       - 'Makefile'
       - 'cmd/**'
       - 'api/**'

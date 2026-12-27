@@ -14,7 +14,7 @@
 # limitations under the License.
 
 # Build the manager binary
-FROM golang:1.26.6-alpine3.24 AS builder
+FROM golang:1.26.12-alpine3.24 AS builder
 ARG TARGETOS
 ARG TARGETARCH
 ARG OPERATOR_VERSION
@@ -40,8 +40,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go build -ldflags "-X 'main.version=${OPERATOR_VERSION}'" \
     -o manager cmd/main.go
 
-FROM golang:1.26.6-bookworm AS atlas
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/* && \
+FROM golang:1.26.12-trixie AS atlas
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates busybox-static && rm -rf /var/lib/apt/lists/* && mkdir -p /applets && for a in sh env echo ls test tar; do ln -s /bin/busybox /applets/$a; done && /applets/echo busybox-applets-ok && /applets/sh -c 'echo sh-ok' && /applets/env >/dev/null && /applets/ls / >/dev/null && /applets/test 1 = 1 && /applets/tar cf /dev/null /etc/os-release && mkdir -p /tmp/dpkgmeta && dpkg -s busybox-static > /tmp/dpkgmeta/busybox-static && \
     go install github.com/sigstore/cosign/v2/cmd/cosign@v2.6.3
 ARG ATLAS_REPOSITORY=esafak/atlas
 ARG ATLAS_RELEASE=dev
@@ -69,12 +69,19 @@ RUN set -eux; \
     atlas version | grep -Fx "atlas version dev-${ATLAS_COMMIT}"; \
     rm -f /tmp/${asset} "/tmp/${asset}.bundle"
 
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+FROM gcr.io/distroless/base-debian13:nonroot
 WORKDIR /
 COPY --from=builder /workspace/manager .
-COPY --from=atlas /usr/local/bin/atlas /usr/local/bin
-RUN chmod +x /usr/local/bin/atlas
-ENV ATLAS_KUBERNETES_OPERATOR=1
+COPY --from=atlas /usr/local/bin/atlas /usr/local/bin/atlas
+# Busybox applets from the atlas stage's busybox-static package (statically
+# linked; dpkg metadata copied below so Trivy tracks its version): sh/env
+# for kubectl-exec diagnostics and the e2e harness, echo for atlas
+# external_schema programs, ls/test for controller-exec checks, tar for
+# kubectl cp (e2e harness). The applets are symlinks to /bin/busybox
+# (busybox dispatches on argv[0]).
+COPY --from=atlas /bin/busybox /bin/busybox
+COPY --from=atlas /applets/ /usr/bin/
+COPY --from=atlas /tmp/dpkgmeta/busybox-static /var/lib/dpkg/status.d/busybox-static
+ENV ATLAS_KUBERNETES_OPERATOR=1 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 USER 65532:65532
 ENTRYPOINT ["/manager"]
