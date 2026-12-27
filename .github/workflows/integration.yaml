@@ -31,10 +31,10 @@ jobs:
         with:
           repository: esafak/atlas
           release: dev
-          commit: 7d1348bbbb66eac2382b8fefbb2e451c4d7f9b21
+          commit: 7cb9d227f71215e0fdffe34076e289b551eaae23
           asset-base: https://github.com/esafak/atlas/releases/download/dev
-          amd64-sha256: d79f1996cb1c73f8062555d28bfda636473d328c5e9f97fdce9c4a2e81c45e8a
-          arm64-sha256: 716ea7897be28fcf82568c077d7458f342bc5a0c144393c9c2eb3bc9cea6bdfd
+          amd64-sha256: c6364f2a2485d71cc098406fef413855234a5e65a2a73934b64ff6f306177b07
+          arm64-sha256: 61c78113663d355b237206b7b5242170037ac3059e8a1fdadd9b7aa673655d50
           cosign-version: v2.6.3
           cosign-identity: '^https://github\.com/esafak/atlas/\.github/workflows/cli-prerelease_oss\.yaml@refs/heads/dev$'
           cosign-oidc-issuer: https://token.actions.githubusercontent.com
