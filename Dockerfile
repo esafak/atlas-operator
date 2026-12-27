@@ -41,7 +41,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     -o manager cmd/main.go
 
 FROM golang:1.26.6-bookworm AS atlas
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates busybox-static && rm -rf /var/lib/apt/lists/* && busybox echo busybox-static-ok && mkdir -p /tmp/dpkgmeta && dpkg -s busybox-static > /tmp/dpkgmeta/busybox-static && \
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates busybox-static && rm -rf /var/lib/apt/lists/* && mkdir -p /applets && for a in sh env echo ls test; do ln -s /bin/busybox /applets/$a; done && /applets/echo busybox-applets-ok && /applets/sh -c 'echo sh-ok' && /applets/env >/dev/null && /applets/ls / >/dev/null && /applets/test 1 = 1 && mkdir -p /tmp/dpkgmeta && dpkg -s busybox-static > /tmp/dpkgmeta/busybox-static && \
     go install github.com/sigstore/cosign/v2/cmd/cosign@v2.6.3
 ARG ATLAS_REPOSITORY=esafak/atlas
 ARG ATLAS_RELEASE=dev
@@ -76,14 +76,10 @@ COPY --from=atlas /usr/local/bin/atlas /usr/local/bin/atlas
 # Busybox applets from the atlas stage's busybox-static package (statically
 # linked; dpkg metadata copied below so Trivy tracks its version): sh/env
 # for kubectl-exec diagnostics and the e2e harness, echo for atlas
-# external_schema programs, ls/test for controller-exec checks. Busybox
-# dispatches on argv[0], so each applet is a copy of the same binary.
+# external_schema programs, ls/test for controller-exec checks. The
+# applets are symlinks to /bin/busybox (busybox dispatches on argv[0]).
 COPY --from=atlas /bin/busybox /bin/busybox
-COPY --from=atlas /bin/busybox /usr/bin/sh
-COPY --from=atlas /bin/busybox /usr/bin/env
-COPY --from=atlas /bin/busybox /usr/bin/echo
-COPY --from=atlas /bin/busybox /usr/bin/ls
-COPY --from=atlas /bin/busybox /usr/bin/test
+COPY --from=atlas /applets/ /usr/bin/
 COPY --from=atlas /tmp/dpkgmeta/busybox-static /var/lib/dpkg/status.d/busybox-static
 ENV ATLAS_KUBERNETES_OPERATOR=1 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 USER 65532:65532
